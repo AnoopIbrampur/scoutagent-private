@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ScoutAgent</title>
+<meta name="description" content="A private prototype. It opens with a password.">
+<meta property="og:title" content="ScoutAgent">
+<meta property="og:description" content="A private prototype. It opens with a password.">
+<meta property="og:url" content="https://anoopibrampur.github.io/scoutagent-private/">
+<meta property="og:image" content="https://anoopibrampur.github.io/scoutagent-private/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ScoutAgent. This page is private.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="touch-icon.png">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="code-666bc123e8/icon.svg" type="image/svg+xml">
+<link rel="preload" href="code-666bc123e8/fonts/BigShoulders-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="code-666bc123e8/style.css">
+<link rel="stylesheet" href="code-666bc123e8/local.css">
+<link rel="stylesheet" href="code-666bc123e8/lock.css">
+<script type="module" src="code-666bc123e8/open.js"></script>
+</head>
+<body class="loading locked checking">
+<form id="lock" method="post">
+  <p class="brand">ScoutAgent</p>
+  <h1>This page is private.</h1>
+  <p id="unready">This page hasn’t finished loading. If nothing changes in a few seconds, reload it.</p>
+  <label for="password">Password</label>
+  <div class="secret">
+    <input type="password" id="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="wrong">
+    <button type="button" class="quiet" id="show" aria-label="Show the password">Show</button>
+  </div>
+  <p id="wrong" role="alert"></p>
+  <label class="stay"><input type="checkbox" id="stay"> Stay signed in on this device</label>
+  <button class="primary" type="submit" id="enter" disabled>Open</button>
+</form>
+<script src="code-666bc123e8/first.js"></script>
+<header class="top">
+  <p class="brand"><a href="./" id="home">ScoutAgent</a></p>
+  <nav class="links" aria-label="Pages">
+    <a href="./" data-view="search">Players</a>
+    <a href="#v=latest" data-view="latest">Latest games</a>
+    <a href="#v=watchlist" data-view="watchlist">Watchlist<span id="count"></span></a>
+  </nav>
+  <div class="intro">
+    <h1>Find real D1 players.</h1>
+    <p class="lede">Everyone who has played this season, searched in plain English. A private prototype, so please don’t pass it on.</p>
+  </div>
+  <form class="searchbar" id="search" role="search" method="post"><!-- no name on the box, so a search can never end up in an address -->
+    <span class="typing" id="typing">
+      <input type="search" id="q" aria-label="Describe the player you need" autocomplete="off" aria-autocomplete="inline" aria-describedby="offer" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="6'5 wing from a smaller conference who shoots 38% from three">
+      <span class="ghost" aria-hidden="true"><span><i id="typed"></i><span id="rest"></span></span></span>
+      <kbd aria-hidden="true">Tab</kbd>
+      <span class="sr" id="offer" aria-live="polite"></span>
+    </span>
+    <button class="primary" type="submit">Search</button>
+  </form>
+</header>
+
+<main>
+  <div class="asked">
+    <nav class="examples" id="ideas" aria-label="Example searches"></nav>
+    <div class="source">
+      <p id="about"></p>
+      <p><span id="said" role="status"></span></p>
+    </div>
+  </div>
+  <div id="notices"></div>
+  <section id="found" aria-live="polite">
+    <div class="list-head" id="head"></div>
+    <div id="summary"></div>
+  </section>
+  <div id="filters" hidden></div>
+  <div id="tools" hidden>
+    <form class="controls" id="sorting" hidden>
+      <label class="choose"><span>Sort by</span> <span class="menu"><select id="sort"></select></span></label>
+      <label class="check"><input type="checkbox" id="small"> <span id="small-label">Include small samples</span></label>
+      <label class="check"><input type="checkbox" id="recent"> <span id="recent-label">Played lately</span></label>
+    </form>
+    <div class="controls" id="nights" hidden>
+      <div class="picks" role="group" aria-label="Games from">
+        <button type="button" class="pick" data-days="1">Last day</button><button type="button" class="pick" data-days="3">Last 3 days</button><button type="button" class="pick" data-days="7">Last 7 days</button>
+      </div>
+      <div class="picks" role="group" aria-label="Players from">
+        <button type="button" class="pick" data-all="">Smaller conferences</button><button type="button" class="pick" data-all="1">Everywhere</button>
+      </div>
+    </div>
+    <div id="key"></div>
+  </div>
+  <div class="split" id="split" hidden>
+    <section id="shortlist" aria-label="Players">
+      <div id="rows"></div>
+      <button type="button" class="outline" id="more" hidden>Show 50 more</button>
+    </section>
+    <article id="detail" aria-label="Player"></article>
+  </div>
+</main>
+
+<aside id="tray" aria-label="Players to compare" hidden>
+  <p id="picked" role="status"></p>
+  <button type="button" class="quiet" id="clear">Clear</button>
+  <button type="button" class="primary" id="compare">Compare</button>
+</aside>
+
+<noscript><p>This page needs JavaScript.</p></noscript>
+
+<footer>
+  <details>
+    <summary>How to read this</summary>
+    <dl id="how"></dl>
+  </details>
+  <p><span id="checked"></span> Data: <a href="https://github.com/sportsdataverse/sportsdataverse-data/releases" target="_blank" rel="noopener noreferrer">SportsDataverse</a> (sportsdataverse.org), CC BY 4.0. The underlying data comes from ESPN and the NCAA, whose own terms still apply.</p>
+  <p class="out"><button type="button" class="quiet" id="sign-out">Sign out on this device</button></p>
+</footer>
+</body>
+</html>

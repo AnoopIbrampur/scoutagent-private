@@ -1,0 +1,19 @@
+/* The password screen, and the few things the private site has that the page on the Mac doesn't. Colors, type and edges come from web/style.css. */
+.locked > :not(#lock) { display: none; }
+/* A signed-in device goes straight through, so don't flash the form. If the script never arrives, show it anyway, with #unready saying why. */
+.checking #lock { visibility: hidden; animation: 0s 4s forwards late; }
+@keyframes late { to { visibility: visible; } }
+#unready { margin-top: 1rem; }
+#lock { padding: 1rem var(--gutter) 3rem; } #lock > * { max-width: 26rem; }
+#lock h1 { margin-top: clamp(2rem, 12vh, 7rem); }
+#lock label[for="password"] { display: block; margin-top: 2rem; font-weight: 600; }
+.secret { display: flex; gap: .25rem; margin-top: .5rem; padding: .25rem; border: 1.5px solid var(--text); border-radius: .625rem; background: var(--page); }
+.secret input { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0 .75rem; border: 0; border-radius: var(--radius); background: none; color: inherit; font: inherit; }
+.secret input:focus-visible { outline-offset: -1px; }
+.secret .quiet { padding: 0 .75rem; }
+#wrong { min-height: 3em; line-height: 1.5; margin-top: .5rem; font-size: .9375rem; font-weight: 600; } /* room for two lines is always there, so nothing moves when it speaks */
+#lock .stay { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; cursor: pointer; }
+#lock .primary { margin-top: .75rem; }
+#said:not(:empty) { margin-left: 0; }
+.source p:has(#said:empty) { display: none; }
+footer .out { margin-top: .5rem; }

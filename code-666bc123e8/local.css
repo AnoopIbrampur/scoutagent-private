@@ -1,0 +1,170 @@
+/* What the real-player page adds to web/style.css. The colors, type and edges all come from there.
+ *   - The picture here is two bars with their names and numbers beside them, so there's no key to learn. Blue is how he
+ *     scores and gray is how strong his team is. In a list about points, blue is the games it's ranked by.
+ *   - A row has two targets, the player and a box to compare him, so the row's color sits behind both.
+ */
+
+/* ------------------------------------------------------------ top of the page */
+.links { display: flex; gap: 1.5rem; }
+.links a { white-space: nowrap; font-weight: var(--small); }
+.links a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .375em; }
+#count { font-variant-numeric: tabular-nums; }
+.source { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; font-size: .875rem; font-weight: var(--small); color: var(--second); }
+.source .quiet { font-weight: var(--small); min-height: 2rem; } #said:not(:empty) { margin-left: .75rem; }
+.loading :is(.source, .links) { visibility: hidden; } /* their widths depend on what arrives */
+button:disabled { color: var(--second); cursor: default; text-decoration: none; }
+.notice { max-width: 74ch; margin-top: .75rem; padding-left: .75rem; border-left: .1875rem solid var(--warn); font-size: .9375rem; }
+#summary > .notice + * { margin-top: .75rem; }
+.message .primary { margin-top: 1rem; } #about:empty { display: none; }
+
+/* ------------------------------------------------------------ choices above the list */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem 1.5rem; padding-bottom: .75rem; font-size: .875rem; font-weight: var(--small); }
+.controls label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.25rem; white-space: nowrap; cursor: pointer; }
+.controls .picks { margin: 0; } #nights { gap: .25rem 1.25rem; }
+.choose > span:first-child { color: var(--second); }
+[type="checkbox"] { width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--accent-fill); cursor: inherit; }
+.outline { min-height: 2.75rem; padding: 0 1.125rem; border: 1.5px solid var(--text); border-radius: var(--radius); font-weight: 600; white-space: nowrap; transition: transform .1s ease-out; }
+.outline:active { transform: scale(.97); }
+#more { margin: 1rem 0 .25rem; }
+
+/* ------------------------------------------------------------ the list */
+#head a { display: inline; padding: 0; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.list-head { gap: .25rem .75rem; } .whys { flex-basis: 100%; } .whys:empty { display: none; } .whys .note + .note { margin-top: .25rem; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 2.75rem; }
+.nights .row { grid-template-columns: minmax(0, 1fr); }
+.tick { display: grid; justify-content: center; padding-top: .875rem; cursor: pointer; } /* level with his name */
+.tick:active { background: var(--fill); }
+#shortlist .call { font-weight: var(--small); color: var(--second); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.extra { display: none; text-align: right; font-size: .875rem; font-weight: var(--small); font-variant-numeric: tabular-nums; }
+.bars { display: grid; row-gap: .125rem; font-size: .75rem; font-weight: var(--small); line-height: 1.125rem; }
+.bars.none { align-items: center; color: var(--second); }
+.pair { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 2.25rem; column-gap: .5rem; align-items: center; } .pair > :first-child { color: var(--second); } .pair .num { text-align: right; }
+.track { display: block; height: .5rem; overflow: hidden; background: var(--fill); }
+.track i { display: block; height: 100%; min-width: 100%; background: var(--bar); transform: scaleX(max(.01, var(--to))); transform-origin: 0 0; transition: transform .38s var(--settle); forced-color-adjust: none; }
+.pair + .pair .track i { background: var(--context); }
+#shortlist .bars { grid-area: gap; margin-block: .375rem .125rem; }
+@container list (min-width: 31rem) { #shortlist .bars { align-self: start; margin-block: 0; padding-block: .6875rem .5625rem; } }
+@container list (min-width: 54rem) { #shortlist .bars { align-self: center; } }
+#shortlist a:is([aria-current], :active) .pair > :first-child { color: var(--text); } #shortlist a:is([aria-current], :active) .track { background: var(--line); }
+.line { grid-area: line; font-size: .8125rem; font-weight: var(--small); line-height: 1.4; color: var(--second); overflow-wrap: anywhere; padding-top: .25rem; }
+.line b { color: var(--text); font-weight: 600; } .saved .line { color: var(--text); white-space: pre-line; }
+#shortlist a:active .line { color: var(--text); }
+#shortlist .row a:has(.line) { grid-template: "rank who under" "rank who call" "rank gap gap" "rank line line" / 1.25rem minmax(0, 1fr) auto; }
+@container list (min-width: 31rem) {
+  #shortlist .row a:has(.line) { grid-template: "rank who gap under" "rank who gap call" "rank line line line" / 1.25rem minmax(0, 1fr) minmax(0, 13rem) 2.75rem; }
+  .columns, #shortlist .row a, #shortlist .row a:has(.line) { grid-template-columns: 1.25rem minmax(0, 1fr) minmax(0, 11.5rem) 3.5rem; }
+  #shortlist .row a { grid-template-rows: auto 1fr; } #shortlist .row a:has(.line) { grid-template-rows: auto 1fr auto; } /* the second number stays right under the first */
+  .nights .columns, #shortlist.nights .row a:has(.line) { grid-template-columns: 1.25rem minmax(0, 1fr) minmax(0, 10.5rem) 5rem; }
+  .tick { padding-top: .6875rem; }
+  .line { padding: 0 0 .5625rem; } #shortlist .row a:has(.line) :is(.who, .call) { padding-bottom: .125rem; }
+}
+@container list (min-width: 54rem) {
+  .columns, #shortlist .row a { grid-template: "rank who gap under call" / 1.5rem minmax(0, 25fr) minmax(0, 20fr) 4.5rem 4.5rem; column-gap: 1.25rem; }
+  #shortlist .row a:has(.line), #shortlist.nights .row a:has(.line) { grid-template: "rank who gap under call" auto "rank line line line line" auto / 1.5rem minmax(0, 25fr) minmax(0, 20fr) 4.5rem 4.5rem; }
+  .nights .columns { grid-template: "rank who gap under call" / 1.5rem minmax(0, 25fr) minmax(0, 20fr) 4.5rem 4.5rem; }
+  #shortlist .row .call { text-align: right; font-size: .875rem; color: var(--text); } #shortlist .columns .call { font-size: .75rem; color: var(--second); } .row .unit { display: none; }
+  .tick { align-items: center; padding-top: 0; } /* here every number sits mid-row */
+  .row:has(.line) .tick { align-items: start; padding-top: 1.3125rem; } /* or, over a line of text, level with the middle of the bars */
+  #shortlist .row a:has(.line) .bars { align-self: start; } #shortlist .row a:has(.line) :is(.under, .call, .extra) { align-self: start; margin-top: 1.125rem; padding-block: 0; line-height: 1.5rem; }
+}
+@container list (min-width: 66rem) {
+  .columns, #shortlist .row a { grid-template: "rank who gap under call one two three" / 1.5rem minmax(0, 25fr) minmax(0, 19fr) 4rem 4rem 4.5rem 4rem 4rem; }
+  #shortlist:not(.nights) .row a:has(.line) { grid-template: "rank who gap under call one two three" auto "rank line line line line line line line" auto / 1.5rem minmax(0, 25fr) minmax(0, 19fr) 4rem 4rem 4.5rem 4rem 4rem; }
+  .extra { display: block; } .one { grid-area: one; } .two { grid-area: two; } .three { grid-area: three; } .columns .extra { font-size: .75rem; }
+}
+@media (min-width: 900px) {
+  .reading .row:has(a[aria-current]) { background: color-mix(in srgb, var(--accent) var(--picked), var(--page)); }
+  #shortlist .row a[aria-current] :is(.call, .line, .none) { color: var(--text); }
+}
+
+/* ------------------------------------------------------------ one player */
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 2.75rem; margin-top: 1rem; font-size: .9375rem; }
+.act .quiet { min-height: 2.75rem; }
+.title { overflow-wrap: anywhere; }
+.agent { margin-block: .75rem 1.25rem; font-size: .9375rem; } .stands { max-width: 64ch; line-height: 1.5; } .stands b, .sub b { font-weight: 600; color: var(--text); }
+.finds { margin: .25rem 0 .5rem; padding: 0; list-style: none; font-size: .875rem; font-weight: var(--small); line-height: 1.45; color: var(--second); overflow-wrap: anywhere; }
+.finds li { padding-block: .375rem; } .finds li + li { border-top: 1px solid var(--line); } .finds .quiet { display: inline; min-height: 0; padding-block: .375rem; }
+.agent .start { margin-top: .5rem; } .agent .note:not(:empty) { margin-top: .5rem; } .agent .note .quiet { min-height: 0; padding-block: .375rem; }
+.finding { margin-top: .75rem; } .finding fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .finding legend { padding: 0; font-weight: 600; }
+.choice-line { display: flex; align-items: center; gap: .625rem; min-height: 2.25rem; cursor: pointer; } .choice-line input { flex: none; width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--accent-fill); }
+.asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem 1.25rem; margin-top: .5rem; } .asks:empty { display: none; }
+.ask { display: grid; align-content: end; gap: .25rem; min-width: 0; } .ask > span:first-child { font-size: .875rem; font-weight: var(--small); color: var(--second); } .ask select { width: 100%; min-width: 0; }
+.ask input { width: 100%; min-width: 0; height: 2.25rem; padding: 0 .75rem; font: inherit; color: var(--text); background: var(--page); border: 1px solid var(--second); border-radius: var(--radius); -webkit-appearance: none; appearance: none; text-align: left; }
+.small-sample { margin-top: .5rem; font-weight: 600; color: var(--warn); }
+.worth .alone { font-size: .9375rem; color: var(--second); max-width: 34ch; }
+.worth .bars { grid-template-columns: minmax(0, auto) minmax(30%, 1fr) auto; gap: .5rem .75rem; align-items: center; font-size: .9375rem; line-height: 1.3; }
+.worth .pair { display: contents; } .worth .track { height: .75rem; } .worth .pair .num { font-weight: 600; }
+.chart .track { height: .5rem; }
+.worth.only { display: block; margin-top: .75rem; } .worth.only + .table { margin-top: 1rem; } .stats + .note { margin-top: .75rem; } .stats + .note + .note { margin-top: .125rem; }
+.chart .label b { font-weight: 600; font-variant-numeric: tabular-nums; }
+textarea { display: block; width: 100%; min-height: 6rem; padding: .625rem .75rem; font: inherit; line-height: 1.45; color: var(--text); background: var(--page); border: 1px solid var(--second); border-radius: var(--radius); resize: vertical; field-sizing: content; }
+textarea::placeholder { color: var(--second); opacity: 1; }
+textarea + .note { margin-top: .5rem; min-height: 1.25rem; }
+th .side { display: block; font-weight: var(--small); }
+.log th:first-child { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.log td:nth-child(n), .shots td { white-space: nowrap; }
+.section { container: section / inline-size; } @container section (max-width: 15rem) { .shots :is(th, td):nth-child(n) { white-space: normal; padding-left: .25rem; font-size: .75rem; } .shots :is(th, td):first-child { padding-left: 0; } } /* much larger text */
+@container section (max-width: 12.5rem) { .shots tr:has(:nth-child(5)) > :nth-child(2) { display: none; } } /* and there, his share of shots is in the report */
+@container section (max-width: 12.5rem) { .only + .table :is(th, td):nth-child(4) { display: none; } } /* the change is the two numbers beside it */
+.shots + .note + .note { margin-top: .5rem; }
+.say, .says { max-width: 64ch; font-size: .9375rem; line-height: 1.55; } .say + .say { margin-top: .5rem; }
+.says { margin: 0; padding-left: 1.125rem; list-style: disc; } .says li + li { margin-top: .25rem; } .section > :is(.say, .says) + .note { margin-top: 1.5rem; }
+
+/* side by side */
+.versus { table-layout: fixed; margin-top: 1.25rem; }
+.versus :is(th, td) { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+.versus thead th { font: 700 1.1875rem/1.15 var(--display); color: var(--text); }
+.versus tbody th { color: var(--second); } .versus td { font-weight: 600; } .versus .side { display: block; font-size: .75rem; }
+.versus + .note { margin-top: .75rem; }
+
+/* ------------------------------------------------------------ who's ticked */
+#tray { position: fixed; inset: auto 0 0; z-index: 9; display: flex; align-items: center; gap: .5rem 1.25rem; padding: .625rem var(--gutter) max(.625rem, env(safe-area-inset-bottom)); background: var(--bar-glass); border-top: 1px solid var(--line); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+#picked { flex: 1; min-width: 0; font-size: .9375rem; line-height: 1.35; } .short { display: none; }
+#tray .quiet { min-height: 2.75rem; }
+.picking footer { padding-bottom: 6.5rem; }
+.picking main :is(a, button, input, textarea, select) { scroll-margin-bottom: 5rem; }
+.picking.reading #shortlist { max-height: calc(100dvh - 5.5rem); }
+
+/* ------------------------------------------------------------ how to read this */
+summary { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9375rem; font-weight: 600; color: var(--text); cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; width: .4375rem; height: .4375rem; margin-right: .75rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+[open] > summary::before { transform: rotate(45deg); }
+#how { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .75rem 3rem; padding-block: .5rem 1.25rem; font-size: .9375rem; line-height: 1.5; }
+#how dt { font-weight: 600; color: var(--text); } #how dd { margin: 0; max-width: 68ch; }
+
+@media (pointer: coarse) { .controls label, select, .source .quiet, .choice-line, .ask input { min-height: 2.75rem; } .ask input { font-size: 1rem; } } /* 16px, or an iPhone zooms in */
+@media (max-width: 899px) {
+  .idea:nth-child(n+4) { display: none; } /* three ideas are enough on a small screen */
+  .reading :is(#tray, #notices) { display: none; }
+  .names { display: none; } .short { display: inline; }
+  .links { gap: 1.125rem; }
+  #how { grid-template-columns: minmax(0, 1fr); gap: 0; } #how dd + dt { margin-top: .75rem; }
+}
+@media (max-width: 560px) {
+  .links [data-view="search"] { display: none; } /* the name on the left goes to the same place */
+  .versus thead th { font-size: 1rem; }
+}
+@media (max-width: 360px) { .top { column-gap: .75rem; } .links { gap: .625rem; font-size: .8125rem; } }
+
+/* Someone who has set larger text in the browser. In a media query, em is that setting, so these leave normal text alone. */
+@media (min-width: 900px) and (max-width: 56em) {
+  .facts div, .controls label { white-space: normal; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .title { font-size: 2.25rem; }
+}
+@media (max-width: 35em) { .links [data-view="search"] { display: none; } }
+@media (max-width: 19em) {
+  .top { grid-template: "brand" auto "links" auto "intro" auto "form" auto / minmax(0, 1fr); }
+  .links { justify-self: start; flex-wrap: wrap; } .facts div, .controls label, .controls .pick, .idea { white-space: normal; } .controls .picks { flex-wrap: wrap; min-width: 0; } .controls .pick { text-align: left; }
+  .choose { flex-wrap: wrap; } .menu, select { max-width: 100%; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .title { font-size: 2.25rem; }
+  .tabs { display: flex; flex-wrap: wrap; } .tabs button { padding-inline: .5rem; }
+  .log tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); } .log th:first-child { grid-column: 1 / -1; } /* the game on its own line */
+}
+/* much larger text on a small screen: each bar goes under its name and number */
+@container player (max-width: 16rem) { .chart .track { grid-area: gap; } .worth .bars { grid-template-columns: minmax(0, 1fr); } .worth .pair { display: grid; grid-template: "name num" "bar bar" / minmax(0, 1fr) auto; } .worth .track { grid-area: bar; } }
+@container list (max-width: 30.99rem) { #shortlist .row .under { align-self: start; line-height: 1.375rem; } } /* level with his name and the box */
+@container list (max-width: 14rem) { /* and a row with a line under it gives his name a line too, like every other row */
+  #shortlist .row a:has(.line) { grid-template: "rank call under" auto "who who who" auto "gap gap gap" auto "line line line" auto / auto minmax(0, 1fr) auto; }
+}
+@container list (max-width: 14rem) { .pair { grid-template: "name num" "bar bar" / minmax(0, 1fr) auto; } #shortlist .track { grid-area: bar; } .bars { line-height: 1.3; row-gap: .375rem; } }
+@media (prefers-reduced-motion: reduce) { .track i { transition: none; } .outline:active { transform: none; opacity: .7; } }
+@media (prefers-reduced-transparency: reduce) { #tray { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; } }
